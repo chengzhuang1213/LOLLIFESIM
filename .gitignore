@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+
+# Editor and local runtime noise
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+
+# Dependency folders, if the project later adds tooling
+node_modules/
+dist/
+build/
+

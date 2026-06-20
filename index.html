@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>英雄联盟模拟人生 Alpha</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="homeView" class="home-panel" aria-label="英雄联盟模拟人生首页">
+      <canvas id="riftCanvas" width="1100" height="760" aria-hidden="true"></canvas>
+      <div class="home-shade"></div>
+      <div class="home-content">
+        <p class="kicker">League of Legends Life Sim</p>
+        <h1>英雄联盟<br>模拟人生</h1>
+        <p class="home-lead">从13岁开始，模拟一个热爱《英雄联盟》的少年人生。你可能成为世界冠军，也可能只是一个普通玩家。</p>
+
+        <div class="home-setup">
+          <label class="field">
+            <span>姓名</span>
+            <input id="playerName" type="text" maxlength="8" value="少年">
+          </label>
+          <label class="field">
+            <span>位置</span>
+            <select id="roleSelect">
+              <option value="top">上单</option>
+              <option value="jungle">打野</option>
+              <option value="mid" selected>中单</option>
+              <option value="adc">ADC</option>
+              <option value="support">辅助</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="home-actions">
+          <button id="homeStartBtn" class="primary-button home-start" type="button">开始游戏</button>
+          <button id="reviewBtn" class="ghost-button" type="button">生涯回顾</button>
+          <span id="reviewHint">敬请期待</span>
+          <button id="testGeneralBtn" class="ghost-button dev-only" type="button">一般选手路线</button>
+          <button id="testStarBtn" class="ghost-button dev-only" type="button">明星选手路线</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameView" class="game-panel" aria-label="游戏进行时" hidden>
+      <header class="game-topbar">
+        <div>
+          <p class="kicker">Alpha 0.1</p>
+          <h2>电竞人生模拟器</h2>
+        </div>
+        <div class="top-actions">
+          <button id="homeBtn" class="small-button" type="button">返回首页</button>
+          <button id="newLifeBtn" class="small-button" type="button">重新开局</button>
+          <details class="more-menu">
+            <summary aria-label="更多操作">设置</summary>
+            <button id="autoBtn" class="menu-button" type="button" disabled>快速模拟至结局（测试）</button>
+          </details>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        <aside class="side-column left-column">
+          <section class="info-card">
+            <p class="kicker">Profile</p>
+            <h3>角色档案</h3>
+            <div class="profile-grid">
+              <div>
+                <span class="label">姓名</span>
+                <strong id="lockedName">少年</strong>
+              </div>
+              <div>
+                <span class="label">位置</span>
+                <strong id="lockedRole">中单</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="info-card">
+            <div class="section-title">
+              <h3>当前身份</h3>
+              <span id="careerLabel">未开始</span>
+            </div>
+            <div id="careerBox" class="career-box"></div>
+          </section>
+
+          <section class="info-card">
+            <div class="section-title">
+              <h3>家庭支持</h3>
+              <span>环境</span>
+            </div>
+            <div id="familyBox" class="memory-list">
+              <div class="memory-item">普通</div>
+            </div>
+          </section>
+
+          <section class="info-card">
+            <div class="section-title">
+              <h3>人生特质</h3>
+              <span id="talentCount">0个</span>
+            </div>
+            <div id="talentList" class="tag-list"></div>
+          </section>
+        </aside>
+
+        <section class="story-column">
+          <article class="current-event-card">
+            <div class="event-head">
+              <div>
+                <div class="event-meta" id="currentTurnLine">2011年 · 13岁 · 上半年</div>
+                <h3 id="eventTitle">【人生开端】</h3>
+              </div>
+              <div id="rankLabel" class="rank-badge rank-bronze">定位中</div>
+            </div>
+            <div class="stage-content">
+              <div id="eventBody" class="event-body">你开始认真玩《英雄联盟》，主玩中单。</div>
+              <div id="eventDelta" class="event-delta"></div>
+              <div id="choiceBar" class="choice-bar" hidden></div>
+            </div>
+            <div class="stage-footer">
+              <button id="mainAdvanceBtn" class="primary-button advance-button" type="button" disabled>开始游戏</button>
+            </div>
+          </article>
+
+          <section class="timeline-panel">
+            <div class="panel-header compact-header">
+              <div>
+                <p class="kicker">Life Archive</p>
+                <h3>人生轨迹</h3>
+              </div>
+              <button id="fullTimelineBtn" class="ghost-button timeline-toggle" type="button">完整记录</button>
+            </div>
+            <div id="timelineFilters" class="timeline-filters" aria-label="人生轨迹筛选">
+              <button class="filter-chip active" type="button" data-filter="all">全部</button>
+              <button class="filter-chip" type="button" data-filter="life">人生</button>
+              <button class="filter-chip" type="button" data-filter="rank">排位</button>
+              <button class="filter-chip" type="button" data-filter="academy">青训</button>
+              <button class="filter-chip" type="button" data-filter="match">比赛</button>
+              <button class="filter-chip" type="button" data-filter="transfer">转会</button>
+              <button class="filter-chip" type="button" data-filter="team">队伍</button>
+              <button class="filter-chip" type="button" data-filter="state">状态</button>
+            </div>
+            <ol id="timeline" class="timeline"></ol>
+          </section>
+        </section>
+
+        <aside class="side-column right-column">
+          <section class="info-card">
+            <div class="section-title">
+              <h3>属性</h3>
+              <span id="powerLabel">总评 0</span>
+            </div>
+            <div id="statsGrid" class="stats-grid"></div>
+          </section>
+
+          <section class="info-card">
+            <div class="section-title">
+              <h3>当前阶段</h3>
+              <span>路线</span>
+            </div>
+            <div class="rank-card">
+              <span class="label">当前路线</span>
+              <strong id="pathLabel">未分化</strong>
+            </div>
+            <div class="rank-card">
+              <span class="label">短期目标</span>
+              <strong id="goalLabel">提升段位，等待被队伍注意</strong>
+            </div>
+          </section>
+
+          <section class="info-card">
+            <div class="section-title">
+              <h3>人生记忆</h3>
+              <span>近期</span>
+            </div>
+            <div id="trophyRack" class="trophy-rack"></div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="legacy-actions" hidden>
+        <button id="startBtn" type="button">重新开局</button>
+        <button id="nextBtn" type="button" disabled>推进一回合</button>
+      </div>
+      <span id="ageLabel" hidden></span>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
